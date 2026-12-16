@@ -40,6 +40,21 @@ of the dice.
 
 ## The code
 
+The method I found interesting is the constructor `Die.__init__` located in [`src/dice/dice.py`](src/dice/dice.py). It is called by `Hand.__init__` in the same file, which [`src/dice/__main__.py`](src/dice/__main__.py) uses, and by the tests in [`tests/dice/test_dice.py`](tests/dice/test_dice.py).
+
+```python
+def __init__(self, sides: int = 6, rng: random.Random | None = None) -> None:
+    if sides < 2:
+        raise ValueError(f"a die needs at least 2 sides, got {sides}")
+    self.sides = sides
+    self._rng = rng or random.Random()
+    self.value: int | None = None
+```
+
+The constructor initialises the actual number of sides the die should have and sets the die to a standard six-sided die by default. If the number of sides is less than 2, it refuses to create the die and raises a `ValueError`. The constructor also uses an existing random number generator that is provided, otherwise it will create a new one. It then sets its own variables `sides`, `_rng` and `value`, where `value` is `None` until the die is rolled.
+
+The approach of dependency injection makes this method interesting: it allows a random number generator to be passed from outside the class. The tests use this with `FixedRandom`, a fake generator that returns the numbers the test gives it. For example, `Die(rng=FixedRandom(4))` creates a die whose `roll()` must return 4, so the test knows the expected value. Without this approach, a test could not know which value a roll will give, making it difficult to test specific dice values and their expected totals. This design therefore makes the code easier to test.
+
 ## Measurements
 
 ## Test coverage
