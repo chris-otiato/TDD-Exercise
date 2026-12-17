@@ -79,4 +79,9 @@ On the other hand, `Die.roll` is the simplest method, with a cyclomatic complexi
 
 ## Test coverage
 
+Figure 1 below is a coverage report, it shows that all the methods from `dice.py` ran while the tests ran, and that all lines are green. The coverage only shows that the lines ran, not that they were checked: that comes from the `assert`s in the tests.
+
+![Coverage report for the dice package: every line is run by a test](img/coverage.png)
+
+*Fig 1. The HTML coverage report for `src/dice/dice.py`: 19 statements, none missed, and a green bar on every line, including the `ValueError` on line 11.*
 ## Diagrams
