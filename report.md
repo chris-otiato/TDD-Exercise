@@ -21,13 +21,11 @@ doc/writing-the-report.md explains what each part should contain, and how it is 
 
 ## 1 What I think clean code is, version 1
 
-<!--
-Replace this comment with one to three paragraphs: what makes code easy or hard to read, test and change, in your
-own words, from the code you have met so far.
+Clean code is code that is easy to read, understand, test and maintain. I find code with meaningful variable, method and class names easy to read, follows a consistent structure and avoids unnecessary complexity and repetition. Methods used should be small, focused and responsible for performing specific tasks.
 
-Written at the end of exercise 03, before the course has said much about clean code, and committed then. Do not
-change the text afterwards: chapter 11 compares with it, and the commit shows when it was written.
--->
+When it comes to testability, clean code should test and debugg easier because individual components should be tested independently and when changes are required, they should be easily identified without affecting other parts of the program.
+
+In general, clean code is not just about writing code that works, but writing code that is simple, reliable, efficient and understandable to both the original owner and other developers who may work with it in the future.
 
 ## 2 The project and its tools
 
