@@ -84,4 +84,45 @@ Figure 1 below is a coverage report, it shows that all the methods from `dice.py
 ![Coverage report for the dice package: every line is run by a test](img/coverage.png)
 
 *Fig 1. The HTML coverage report for `src/dice/dice.py`: 19 statements, none missed, and a green bar on every line, including the `ValueError` on line 11.*
+
 ## Diagrams
+
+### Class diagram
+
+The following class diagram illustrates the structure of the `Die` and `Hand` classes, including their attributes, methods and composition relationship.
+
+```mermaid
+classDiagram
+    Hand *-- Die
+
+    class Die {
+        +int sides
+        +int value
+        -Random _rng
+        +__init__(sides, rng)
+        +roll() int
+    }
+
+    class Hand {
+        +list dice
+        +__init__(count, rng)
+        +roll() list
+        +total() int
+    }
+```
+
+### Flowchart
+
+The following flowchart illustrates the sequence of operations when the dice program is executed, from the main function to the display of the results.
+
+```mermaid
+flowchart TD
+    A["uv run python -m dice"] --> B["main()"]
+    B --> C["Create Hand object"]
+    C --> D["Create five Die objects"]
+    D --> E["Call hand.roll()"]
+    E --> F["Roll each die using Die.roll()"]
+    F --> G["Call hand.total()"]
+    G --> H["Calculate the sum of the dice values"]
+    H --> I["Print dice values and total"]
+```
