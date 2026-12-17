@@ -34,9 +34,7 @@ On running the program for example four times, the following results were obtain
 | 3         | 4, 3, 4, 3, 1 | 15    |
 | 4         | 2, 5, 2, 2, 3 | 14    |
 
-The results demonstrate that the program can simulate
-dice rolling and correctly calculate the total value
-of the dice.
+The results demonstrate that the program can simulate dice rolling and correctly calculate the total value of the dice.
 
 ## The code
 
@@ -56,6 +54,28 @@ The constructor initialises the actual number of sides the die should have and s
 The approach of dependency injection makes this method interesting: it allows a random number generator to be passed from outside the class. The tests use this with `FixedRandom`, a fake generator that returns the numbers the test gives it. For example, `Die(rng=FixedRandom(4))` creates a die whose `roll()` must return 4, so the test knows the expected value. Without this approach, a test could not know which value a roll will give, making it difficult to test specific dice values and their expected totals. This design therefore makes the code easier to test.
 
 ## Measurements
+
+The complexity of the methods in [`src/dice/dice.py`](src/dice/dice.py) was measured using two tools, `radon` and `complexipy`. Radon measures cyclomatic complexity, while Complexipy measures cognitive complexity.
+
+The following command was executed to obtain the measurements:
+
+```bash
+uv run poe metrics
+```
+
+| Method          | Cyclomatic | Cognitive |
+|-----------------|-----------:|----------:|
+| `Die.__init__`  |   3        |    2      |
+| `Die.roll`      |   1        |    0      |
+| `Hand.__init__` |   3        |    1      |
+| `Hand.roll`     |   2        |    0      |
+| `Hand.total`    |   3        |    1      |
+
+The results show that all five methods have relatively low complexity, making the code easier to understand, test and maintain. All methods received a cyclomatic complexity grade of A and passed the cognitive complexity analysis.
+
+We can see that `Die.__init__` is the most complex in both cyclomatic and cognitive complexity, since it contains an `if` statement as well as the `or` condition for the `rng` variable which needs to check if the first `rng` parameter is present or not.
+
+On the other hand, `Die.roll` is the simplest method, with a cyclomatic complexity of 1 and a cognitive complexity of 0.
 
 ## Test coverage
 
