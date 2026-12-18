@@ -8,7 +8,7 @@ from pig.game import PigGame
 # New game:
 #   [x] First player starts
 #   [x] Scores start at zero
-#   [ ] Turn total starts at zero
+#   [x] Turn total starts at zero
 #   [ ] New game is not over and has no winner
 #   [x] Default goal is 100 when none is given
 #   [ ] Goal of 1 is allowed
@@ -46,6 +46,10 @@ def test_the_first_player_starts(game):
 
 def test_the_scores_start_at_zero(game):
     assert game.scores == {"Ada": 0, "Bo": 0}
+
+
+def test_the_turn_total_starts_at_zero(game):
+    assert game.turn_total == 0
 
 
 def test_a_new_game_is_not_over(game):
