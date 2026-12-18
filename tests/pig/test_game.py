@@ -9,7 +9,8 @@ from pig.game import PigGame
 #   [x] First player starts
 #   [x] Scores start at zero
 #   [x] Turn total starts at zero
-#   [ ] New game is not over and has no winner
+#   [x] New game is not over
+#   [x] New game has no winner
 #   [x] Default goal is 100 when none is given
 #   [x] Goal of 1 is allowed
 # Rolling:
@@ -54,6 +55,10 @@ def test_the_turn_total_starts_at_zero(game):
 
 def test_a_new_game_is_not_over(game):
     assert not game.is_over()
+
+
+def test_a_new_game_has_no_winner(game):
+    assert game.winner is None
 
 
 def test_the_goal_is_100_when_none_is_given():
