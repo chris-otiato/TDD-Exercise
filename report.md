@@ -1,4 +1,4 @@
-# My view on clean code: *a title of your own*
+# My view on clean code: *Write to Understand, Test to Trust.*
 
 <!--
 The template for your report in Assignment 3: copy it to report.md in the root of your repo and write there, never
@@ -29,10 +29,17 @@ In general, clean code is not just about writing code that works, but writing co
 
 ## 2 The project and its tools
 
-<!--
-How a Python project is set up in the course, and the tools that keep it in order: uv, poe, ruff, pytest, coverage.
-Which helped you, which got in your way, and which would you keep in your next project?
--->
+The project gave me an opportunity to work with several development tools, most of which were new to me.
+
+- On the **setup** of the project, it took some time, but it helped me understand the importance of dependency management, code quality, testing and maintaining a consistent development environment.
+- **uv** was a useful tool for installing and managing project dependencies. I learned how it simplifies the setup process and ensures that the correct versions of libraries are installed.
+- **poe** was new took me and took some time to understand: exactly what it was doing in the project and how it helped out.
+- **Ruff** was new to me as well, but i learnt how it helps identify code errors, unused impåports and formatting issues, making the code cleaner and more consistent.
+- **pytest** is still confusing to me, however I find it impressive how it discovers the tests we write and test different parts of the program independently.
+- **coverage** was really nice. I liked how it points you to which lines of the code have not been covered yet, and it really guides you in what should be tested.
+- **textual:** I gained an understanding of how Python can be used to develop interactive terminal user interfaces (TUIs).
+- **iCloud and virtual environment:** One challenge I experienced was related to iCloud synchronization on my MacBook, which interfered with the project environment. Using .venv helped isolate the project's dependencies, while the chflags command helped address the file-related issues associated with iCloud. This taught me more about virtual environments, file flags and troubleshooting through the terminal.
+- **Overall**, almost all of these would be great to take to another project, and I would love to try and create a TUI with the Textual library as well.
 
 ### What I did
 
