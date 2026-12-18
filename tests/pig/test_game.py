@@ -11,7 +11,7 @@ from pig.game import PigGame
 #   [x] Turn total starts at zero
 #   [ ] New game is not over and has no winner
 #   [x] Default goal is 100 when none is given
-#   [ ] Goal of 1 is allowed
+#   [x] Goal of 1 is allowed
 # Rolling:
 #   [ ] Roll returns the die value
 #   [ ] Roll from 2 to 6 adds to turn total and keeps current player
@@ -60,3 +60,9 @@ def test_the_goal_is_100_when_none_is_given():
     game = PigGame(["Ada", "Bo"])
 
     assert game.goal == 100
+
+
+def test_a_goal_of_one_is_allowed():
+    game = PigGame(["Ada", "Bo"], goal=1)
+
+    assert game.goal == 1
