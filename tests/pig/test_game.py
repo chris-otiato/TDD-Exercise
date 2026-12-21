@@ -15,7 +15,8 @@ from pig.game import PigGame
 #   [x] Goal of 1 is allowed
 # Rolling:
 #   [x] Roll returns the die value
-#   [ ] Roll from 2 to 6 adds to turn total and keeps current player
+#   [x] Roll from 2 to 6 adds to the turn total
+#   [ ] Roll from 2 to 6 keeps the current player
 #   [ ] Multiple rolls in a turn add up in turn total without changing score
 #   [ ] Rolling a 1 resets turn total to zero, keeps score unchanged, and passes turn
 # Holding:
@@ -98,3 +99,13 @@ def test_a_roll_from_2_to_6_adds_to_the_turn_total(game, roll_value):
     game.roll()
 
     assert game.turn_total == roll_value
+
+
+@pytest.mark.parametrize("roll_value", [2, 3, 4, 5, 6])
+def test_a_roll_from_2_to_6_keeps_the_current_player(game, roll_value):
+    game.die = FakeDie(roll_value)
+    current_player = game.player
+
+    game.roll()
+
+    assert game.player == current_player
