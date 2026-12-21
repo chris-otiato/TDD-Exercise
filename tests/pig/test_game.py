@@ -89,3 +89,12 @@ def test_a_roll_returns_the_value_of_the_die(game):
     rolled_value = game.roll()
 
     assert rolled_value == 5
+
+
+@pytest.mark.parametrize("roll_value", [2, 3, 4, 5, 6])
+def test_a_roll_from_2_to_6_adds_to_the_turn_total(game, roll_value):
+    game.die = FakeDie(roll_value)
+
+    game.roll()
+
+    assert game.turn_total == roll_value
