@@ -14,7 +14,7 @@ from pig.game import PigGame
 #   [x] Default goal is 100 when none is given
 #   [x] Goal of 1 is allowed
 # Rolling:
-#   [ ] Roll returns the die value
+#   [x] Roll returns the die value
 #   [ ] Roll from 2 to 6 adds to turn total and keeps current player
 #   [ ] Multiple rolls in a turn add up in turn total without changing score
 #   [ ] Rolling a 1 resets turn total to zero, keeps score unchanged, and passes turn
@@ -81,3 +81,11 @@ def test_a_goal_of_one_is_allowed():
     game = PigGame(["Ada", "Bo"], goal=1)
 
     assert game.goal == 1
+
+
+def test_a_roll_returns_the_value_of_the_die(game):
+    game.die = FakeDie(5)
+
+    rolled_value = game.roll()
+
+    assert rolled_value == 5
