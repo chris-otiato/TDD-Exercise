@@ -127,3 +127,13 @@ def test_rolls_do_not_change_the_score(game):
     game.roll()
 
     assert game.scores["Ada"] == 0
+
+
+def test_a_1_loses_the_turn_total_and_passes_the_turn(game):
+    game.die = FakeDie(6, 1)
+    game.roll()
+
+    game.roll()
+
+    assert game.turn_total == 0
+    assert game.player == "Bo"
