@@ -137,3 +137,14 @@ def test_a_1_loses_the_turn_total_and_passes_the_turn(game):
 
     assert game.turn_total == 0
     assert game.player == "Bo"
+
+
+def test_a_1_keeps_the_score(game):
+    game.die = FakeDie(4, 1)
+    game.roll()
+    game.hold()
+    game.hold()
+
+    game.roll()
+
+    assert game.scores["Ada"] == 4
