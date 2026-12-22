@@ -16,9 +16,11 @@ from pig.game import PigGame
 # Rolling:
 #   [x] Roll returns the die value
 #   [x] Roll from 2 to 6 adds to the turn total
-#   [ ] Roll from 2 to 6 keeps the current player
-#   [ ] Multiple rolls in a turn add up in turn total without changing score
-#   [ ] Rolling a 1 resets turn total to zero, keeps score unchanged, and passes turn
+#   [x] Roll from 2 to 6 keeps the current player
+#   [x] Multiple rolls in a turn add up in turn total
+#   [x] Rolling does not change the score
+#   [x] Rolling a 1 resets the turn total and passes the turn
+#   [x] Rolling a 1 keeps the score unchanged
 # Holding:
 #   [ ] Hold adds turn total to current player's score and resets turn total to zero
 #   [ ] Hold without any roll keeps score at zero and passes turn
