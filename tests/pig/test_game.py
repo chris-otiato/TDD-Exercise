@@ -109,3 +109,12 @@ def test_a_roll_from_2_to_6_keeps_the_current_player(game, roll_value):
     game.roll()
 
     assert game.player == current_player
+
+
+def test_rolls_add_up_during_a_turn(game):
+    game.die = FakeDie(4, 6)
+
+    game.roll()
+    game.roll()
+
+    assert game.turn_total == 10
