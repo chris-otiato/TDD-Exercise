@@ -118,3 +118,12 @@ def test_rolls_add_up_during_a_turn(game):
     game.roll()
 
     assert game.turn_total == 10
+
+
+def test_rolls_do_not_change_the_score(game):
+    game.die = FakeDie(3, 6)
+
+    game.roll()
+    game.roll()
+
+    assert game.scores["Ada"] == 0
