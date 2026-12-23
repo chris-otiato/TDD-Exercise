@@ -30,7 +30,7 @@ from pig.game import PigGame
 # Taking turns:
 #   [x] Turn goes round to the first player again (2, 3, and 4 players)
 # Winning / game over:
-#   [ ] Score above goal on hold wins game and sets winner
+#   [x] Score above goal on hold wins game and sets winner
 #   [ ] Score exactly at goal on hold wins game and sets winner (bug edge case)
 #   [ ] Rolling after game is over raises RuntimeError
 #   [ ] Holding after game is over raises RuntimeError
@@ -203,3 +203,13 @@ def test_the_turn_goes_round_to_the_first_player_again(count):
         game.hold()
 
     assert game.player == players[0]
+
+
+def test_a_score_above_the_goal_wins(game):
+    game.die = FakeDie(6, 5, 6, 5)
+    for _ in range(4):
+        game.roll()
+
+    game.hold()
+
+    assert game.winner == "Ada"
