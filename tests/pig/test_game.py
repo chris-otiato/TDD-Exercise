@@ -36,7 +36,7 @@ from pig.game import PigGame
 #   [ ] Holding after game is over raises RuntimeError
 # Games that cannot be created:
 #   [x] One player raises ValueError
-#   [ ] Zero players raises ValueError
+#   [x] Zero players raises ValueError
 #   [ ] Duplicate player names raise ValueError
 #   [ ] Goal less than 1 raises ValueError
 
@@ -219,3 +219,8 @@ def test_a_score_above_the_goal_wins(game):
 def test_pig_needs_at_least_two_players():
     with pytest.raises(ValueError, match="at least 2 players"):
         PigGame(["Ada"])
+
+
+def test_pig_needs_at_least_two_players_also_with_none():
+    with pytest.raises(ValueError, match="at least 2 players"):
+        PigGame([])
