@@ -24,7 +24,7 @@ from pig.game import PigGame
 # Holding:
 #   [x] Hold adds the turn total to the score
 #   [x] Hold resets the turn total to zero
-#   [ ] Hold without any roll keeps score at zero and passes turn
+#   [x] Hold without any roll passes the turn
 #   [ ] Hold passes turn to next player when game is not won
 # Taking turns:
 #   [ ] Turn goes round to the first player again (2, 3, and 4 players)
@@ -170,3 +170,9 @@ def test_a_hold_resets_the_turn_total(game):
     game.hold()
 
     assert game.turn_total == 0
+
+
+def test_a_hold_without_any_roll_passes_the_turn(game):
+    game.hold()
+
+    assert game.player == "Bo"
