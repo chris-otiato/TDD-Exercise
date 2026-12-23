@@ -32,7 +32,7 @@ from pig.game import PigGame
 # Winning / game over:
 #   [x] Score above goal on hold wins game and sets winner
 #   [ ] Score exactly at goal on hold wins game and sets winner (bug edge case)
-#   [ ] Rolling after game is over raises RuntimeError
+#   [x] Rolling after game is over raises RuntimeError
 #   [ ] Holding after game is over raises RuntimeError
 # Games that cannot be created:
 #   [x] One player raises ValueError
@@ -234,3 +234,13 @@ def test_the_players_need_different_names():
 def test_the_goal_must_be_at_least_1():
     with pytest.raises(ValueError, match="the goal must be at least 1"):
         PigGame(["Ada", "Bo"], goal=0)
+
+
+def test_no_roll_after_the_game_is_over(game):
+    game.die = FakeDie(6, 6, 6, 6, 4)
+    for _ in range(4):
+        game.roll()
+    game.hold()
+
+    with pytest.raises(RuntimeError, match="the game is over"):
+        game.roll()
