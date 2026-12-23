@@ -28,7 +28,7 @@ from pig.game import PigGame
 #   [x] Hold without any roll keeps the score at zero
 #   [x] Hold passes turn to next player when game is not won
 # Taking turns:
-#   [ ] Turn goes round to the first player again (2, 3, and 4 players)
+#   [x] Turn goes round to the first player again (2, 3, and 4 players)
 # Winning / game over:
 #   [ ] Score above goal on hold wins game and sets winner
 #   [ ] Score exactly at goal on hold wins game and sets winner (bug edge case)
@@ -192,3 +192,14 @@ def test_a_hold_passes_the_turn_when_the_game_is_not_won(game):
     game.hold()
 
     assert game.player == "Bo"
+
+
+@pytest.mark.parametrize("count", [2, 3, 4])
+def test_the_turn_goes_round_to_the_first_player_again(count):
+    players = [f"Player {n}" for n in range(1, count + 1)]
+    game = PigGame(players)
+
+    for _ in range(count):
+        game.hold()
+
+    assert game.player == players[0]
