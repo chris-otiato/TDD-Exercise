@@ -37,7 +37,7 @@ from pig.game import PigGame
 # Games that cannot be created:
 #   [x] One player raises ValueError
 #   [x] Zero players raises ValueError
-#   [ ] Duplicate player names raise ValueError
+#   [x] Duplicate player names raise ValueError
 #   [ ] Goal less than 1 raises ValueError
 
 
@@ -224,3 +224,8 @@ def test_pig_needs_at_least_two_players():
 def test_pig_needs_at_least_two_players_also_with_none():
     with pytest.raises(ValueError, match="at least 2 players"):
         PigGame([])
+
+
+def test_the_players_need_different_names():
+    with pytest.raises(ValueError, match="the players need different names"):
+        PigGame(["Ada", "Ada"])
