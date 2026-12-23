@@ -38,7 +38,7 @@ from pig.game import PigGame
 #   [x] One player raises ValueError
 #   [x] Zero players raises ValueError
 #   [x] Duplicate player names raise ValueError
-#   [ ] Goal less than 1 raises ValueError
+#   [x] Goal less than 1 raises ValueError
 
 
 class FakeDie:
@@ -229,3 +229,8 @@ def test_pig_needs_at_least_two_players_also_with_none():
 def test_the_players_need_different_names():
     with pytest.raises(ValueError, match="the players need different names"):
         PigGame(["Ada", "Ada"])
+
+
+def test_the_goal_must_be_at_least_1():
+    with pytest.raises(ValueError, match="the goal must be at least 1"):
+        PigGame(["Ada", "Bo"], goal=0)
