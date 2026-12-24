@@ -128,6 +128,14 @@ If a program can achieve 100% code coverage and still contain bugs, how can a de
 
 ### What I think now
 
+Before this exercise, I did not fully understand the difference between achieving high code coverage and having effective tests.
+I now understand that code coverage shows which parts of the program have been executed during testing, but it does not guarantee that the program behaves correctly in every situation.
+
+I also learned that writing small tests that focus on individual behaviours makes it easier to identify problems and understand why a test fails. Using fixtures, FakeDie and parametrization made the tests more consistent, readable and easier to maintain.
+
+In future projects, I would create a test checklist before writing tests and pay more attention to boundary conditions rather than relying only on coverage percentages. I believe that effective unit testing contributes to sustainable programming by making
+software more reliable, maintainable and easier to modify.
+
 ## 4 TDD
 
 <!-- Test-driven development: red, green, refactor, and what it did to your code and the way you worked. -->
