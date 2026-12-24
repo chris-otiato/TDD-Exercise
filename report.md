@@ -97,6 +97,31 @@ if self.scores[self.player] >= self.goal:
 
 After correcting the condition and removing the expected failure marker, the test passed. This helped me understand the importance of testing boundary conditions.
 
+#### Relevant Git commits
+
+The following commits demonstrate some of the important stages of my unit testing process:
+
+- **Test checklist:** [24b5c0c](https://github.com/chris-otiato/TDD-Exercise/commit/24b5c0c)
+  — Creating the test checklist and writing the initial tests.
+
+- **FakeDie:** [782129f](https://github.com/chris-otiato/TDD-Exercise/commit/782129f)
+  — Implementing FakeDie to make the tests predictable.
+
+- **Parametrization:** [846b199](https://github.com/chris-otiato/TDD-Exercise/commit/846b199)
+  — Testing dice values from 2 to 6.
+
+- **Taking turns:** [fdb903c](https://github.com/chris-otiato/TDD-Exercise/commit/fdb903c)
+  — Testing turn rotation in games with 2, 3 and 4 players.
+
+- **Exception testing:** [5282eab](https://github.com/chris-otiato/TDD-Exercise/commit/5282eab)
+  — Verifying that duplicate player names raise a ValueError.
+
+- **Red phase:** [b9ac6f8](https://github.com/chris-otiato/TDD-Exercise/commit/b9ac6f8)
+  — Writing a failing test that exposed the boundary-condition bug.
+
+- **Green phase:** [8f617f6](https://github.com/chris-otiato/TDD-Exercise/commit/8f617f6)
+  — Correcting the comparison operator and making the test pass.
+
 ### An open question
 
 ### What I think now
