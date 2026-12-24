@@ -124,6 +124,8 @@ The following commits demonstrate some of the important stages of my unit testin
 
 ### An open question
 
+If a program can achieve 100% code coverage and still contain bugs, how can a developer identify missing boundary cases and determine whether the tests are sufficient to verify the program's correctness?
+
 ### What I think now
 
 ## 4 TDD
