@@ -77,6 +77,26 @@ During the testing process, I used the following techniques:
 
 - **Code coverage:** I achieved 100% code coverage in`src/pig/game.py`, covering 41 statements and 12 branches.
 
+#### Discovery of a bug
+
+One interesting discovery during the testing process was that the program still contained a bug despite achieving 100% code coverage. When a player's score was exactly equal to the winning goal, the program did not declare the player as the winner.
+
+The problem was caused by the following condition in the `hold()` method:
+
+```python
+if self.scores[self.player] > self.goal:
+```
+
+The test expected "Ada" to be the winner but received `None`. This happened because the condition only recognised scores that were greater than the winning goal.
+
+I corrected the condition by changing the comparison operator from `>` to `>=`:
+
+```python
+if self.scores[self.player] >= self.goal:
+```
+
+After correcting the condition and removing the expected failure marker, the test passed. This helped me understand the importance of testing boundary conditions.
+
 ### An open question
 
 ### What I think now
