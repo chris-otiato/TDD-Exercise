@@ -59,9 +59,23 @@ Overall, I believe that most of these tools would be useful in future projects. 
 
 ## 3 Unit tests
 
-<!-- Writing tests: what to test, arrange-act-assert, fixtures, parametrize, coverage and what it does not show. -->
+### What I did 
 
-### What I did
+I started by creating a test checklist that identified the different behaviours of the Pig game that needed to be tested. These included game initialisation, rolling the die, holding, taking turns, winning the game and handling invalid inputs.
+
+During the testing process, I used the following techniques:
+
+- **Arrange-Act-Assert (AAA):** I organised my tests into three stages: preparing the required conditions, executing the method being tested and verifying the expected result.
+
+- **Fixtures:** I used the `game` fixture to provide a new game for each test. This reduced unnecessary repetition and ensured that the tests could be executed independently.
+
+- **FakeDie:** I used predetermined dice values instead of random values. This made the tests predictable and allowed me to control the conditions being tested.
+
+- **Parametrization:** I used `@pytest.mark.parametrize` to test multiple values without writing separate methods for each value. Examples included rolling values from 2 to 6 and testing games with 2, 3 and 4 players.
+
+- **Exception testing:** I used `pytest.raises` to verify that the program correctly rejects invalid inputs and operations, such as duplicate player names, invalid winning goals and rolling or holding after the game is over.
+
+- **Code coverage:** I achieved 100% code coverage in`src/pig/game.py`, covering 41 statements and 12 branches.
 
 ### An open question
 
