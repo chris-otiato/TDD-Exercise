@@ -29,23 +29,33 @@ In general, clean code is not just about writing code that works, but writing co
 
 ## 2 The project and its tools
 
+### What I did
+
 The project gave me an opportunity to work with several development tools, most of which were new to me.
 
-- On the **setup** of the project, it took some time, but it helped me understand the importance of dependency management, code quality, testing and maintaining a consistent development environment.
-- **uv** was a useful tool for installing and managing project dependencies. I learned how it simplifies the setup process and ensures that the correct versions of libraries are installed.
-- **poe** was new took me and took some time to understand: exactly what it was doing in the project and how it helped out.
-- **Ruff** was new to me as well, but i learnt how it helps identify code errors, unused impåports and formatting issues, making the code cleaner and more consistent.
-- **pytest** is still confusing to me, however I find it impressive how it discovers the tests we write and test different parts of the program independently.
-- **coverage** was really nice. I liked how it points you to which lines of the code have not been covered yet, and it really guides you in what should be tested.
-- **textual:** I gained an understanding of how Python can be used to develop interactive terminal user interfaces (TUIs).
-- **iCloud and virtual environment:** One challenge I experienced was related to iCloud synchronization on my MacBook, which interfered with the project environment. Using .venv helped isolate the project's dependencies, while the chflags command helped address the file-related issues associated with iCloud. This taught me more about virtual environments, file flags and troubleshooting through the terminal.
-- **Overall**, almost all of these would be great to take to another project, and I would love to try and create a TUI with the Textual library as well.
+- **Setup:** Setting up the project took some time, but it helped me understand the importance of dependency management, code quality, testing and maintaining a consistent development environment.
 
-### What I did
+- **uv:** This was a useful tool for installing and managing project dependencies. I learned how it simplifies the setup process and ensures that the correct versions of libraries are installed.
+
+- **poe:** This tool was new to me, and it took some time to understand how it works and how it helps automate development tasks.
+
+- **Ruff:** I learned how Ruff helps identify code errors, unused imports and formatting issues, making the code cleaner and more consistent.
+
+- **pytest:** I learned how pytest automatically discovers the tests we write and allows different parts of the program to be tested independently.
+
+- **Coverage:** I liked how this tool identifies lines of code that have not yet been covered by tests. It provides useful guidance on areas that require further testing.
+
+- **Textual:** I gained an understanding of how Python can be used to develop interactive terminal user interfaces (TUIs).
+
+- **iCloud and virtual environment:** One challenge I experienced was related to iCloud synchronization on my MacBook, which interfered with the project environment. Using `.venv` helped isolate the project's dependencies, while the `chflags` command helped address file-related issues. This taught me more about virtual environments, file flags and troubleshooting through the terminal.
 
 ### An open question
 
+Although I have gained some experience with pytest, I am still learning how to identify all the behaviours that need to be tested. How can a developer determine whether enough tests have been written to ensure that a program works correctly?
+
 ### What I think now
+
+Overall, I believe that most of these tools would be useful in future projects. They simplify development, improve code quality and make software easier to test and maintain. I would also like to explore the Textual library further by developing my own interactive terminal user interface.
 
 ## 3 Unit tests
 
