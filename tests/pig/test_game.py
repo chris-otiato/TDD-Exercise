@@ -31,7 +31,7 @@ from pig.game import PigGame
 #   [x] Turn goes round to the first player again (2, 3, and 4 players)
 # Winning / game over:
 #   [x] Score above goal on hold wins game and sets winner
-#   [ ] Score exactly at goal on hold wins game and sets winner (bug edge case)
+#   [x] Score exactly at goal on hold wins game and sets winner (bug edge case)
 #   [x] Rolling after game is over raises RuntimeError
 #   [x] Holding after game is over raises RuntimeError
 # Games that cannot be created:
@@ -256,7 +256,6 @@ def test_no_hold_after_the_game_is_over(game):
         game.hold()
 
 
-@pytest.mark.xfail(strict=True, reason="bug: a score exactly at the goal does not win")
 def test_a_score_exactly_at_the_goal_wins(game):
     game.die = FakeDie(6, 6, 4, 4)
     for _ in range(4):
