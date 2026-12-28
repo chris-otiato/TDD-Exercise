@@ -55,3 +55,10 @@ def test_hold_at_20_rolls_at_19_and_holds_at_25(game, turn_total, rolls):
     strategy = HoldAt(20)
 
     assert strategy.wants_to_roll(game) is rolls
+
+
+@pytest.mark.xfail(strict=True, reason="HoldAt has no default limit yet")
+def test_the_limit_is_20_by_default(game):
+    strategy = HoldAt()
+
+    assert strategy.limit == 20
