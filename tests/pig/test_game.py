@@ -41,16 +41,6 @@ from pig.game import PigGame
 #   [x] Goal less than 1 raises ValueError
 
 
-class FakeDie:
-    """A stand-in for dice.Die whose rolls are given in advance."""
-
-    def __init__(self, *values: int) -> None:
-        self.values = list(values)
-
-    def roll(self) -> int:
-        return self.values.pop(0)
-
-
 @pytest.fixture
 def game():
     """A two-player game with a low goal, so that a few rolls can win it."""
@@ -89,8 +79,8 @@ def test_a_goal_of_one_is_allowed():
     assert game.goal == 1
 
 
-def test_a_roll_returns_the_value_of_the_die(game):
-    game.die = FakeDie(5)
+def test_a_roll_returns_the_value_of_the_die(game, fake_die):
+    game.die = fake_die(5)
 
     rolled_value = game.roll()
 
@@ -98,8 +88,8 @@ def test_a_roll_returns_the_value_of_the_die(game):
 
 
 @pytest.mark.parametrize("roll_value", [2, 3, 4, 5, 6])
-def test_a_roll_from_2_to_6_adds_to_the_turn_total(game, roll_value):
-    game.die = FakeDie(roll_value)
+def test_a_roll_from_2_to_6_adds_to_the_turn_total(game, roll_value, fake_die):
+    game.die = fake_die(roll_value)
 
     game.roll()
 
@@ -107,8 +97,8 @@ def test_a_roll_from_2_to_6_adds_to_the_turn_total(game, roll_value):
 
 
 @pytest.mark.parametrize("roll_value", [2, 3, 4, 5, 6])
-def test_a_roll_from_2_to_6_keeps_the_current_player(game, roll_value):
-    game.die = FakeDie(roll_value)
+def test_a_roll_from_2_to_6_keeps_the_current_player(game, roll_value, fake_die):
+    game.die = fake_die(roll_value)
     current_player = game.player
 
     game.roll()
@@ -116,8 +106,8 @@ def test_a_roll_from_2_to_6_keeps_the_current_player(game, roll_value):
     assert game.player == current_player
 
 
-def test_rolls_add_up_during_a_turn(game):
-    game.die = FakeDie(4, 6)
+def test_rolls_add_up_during_a_turn(game, fake_die):
+    game.die = fake_die(4, 6)
 
     game.roll()
     game.roll()
@@ -125,8 +115,8 @@ def test_rolls_add_up_during_a_turn(game):
     assert game.turn_total == 10
 
 
-def test_rolls_do_not_change_the_score(game):
-    game.die = FakeDie(3, 6)
+def test_rolls_do_not_change_the_score(game, fake_die):
+    game.die = fake_die(3, 6)
 
     game.roll()
     game.roll()
@@ -134,8 +124,8 @@ def test_rolls_do_not_change_the_score(game):
     assert game.scores["Ada"] == 0
 
 
-def test_a_1_loses_the_turn_total_and_passes_the_turn(game):
-    game.die = FakeDie(6, 1)
+def test_a_1_loses_the_turn_total_and_passes_the_turn(game, fake_die):
+    game.die = fake_die(6, 1)
     game.roll()
 
     game.roll()
@@ -144,8 +134,8 @@ def test_a_1_loses_the_turn_total_and_passes_the_turn(game):
     assert game.player == "Bo"
 
 
-def test_a_1_keeps_the_score(game):
-    game.die = FakeDie(4, 1)
+def test_a_1_keeps_the_score(game, fake_die):
+    game.die = fake_die(4, 1)
     game.roll()
     game.hold()
     game.hold()
@@ -155,8 +145,8 @@ def test_a_1_keeps_the_score(game):
     assert game.scores["Ada"] == 4
 
 
-def test_a_hold_adds_the_turn_total_to_the_score(game):
-    game.die = FakeDie(6)
+def test_a_hold_adds_the_turn_total_to_the_score(game, fake_die):
+    game.die = fake_die(6)
     game.roll()
 
     game.hold()
@@ -164,8 +154,8 @@ def test_a_hold_adds_the_turn_total_to_the_score(game):
     assert game.scores["Ada"] == 6
 
 
-def test_a_hold_resets_the_turn_total(game):
-    game.die = FakeDie(3, 5)
+def test_a_hold_resets_the_turn_total(game, fake_die):
+    game.die = fake_die(3, 5)
     game.roll()
     game.roll()
 
@@ -186,8 +176,8 @@ def test_a_hold_without_any_roll_keeps_the_score_at_zero(game):
     assert game.scores["Ada"] == 0
 
 
-def test_a_hold_passes_the_turn_when_the_game_is_not_won(game):
-    game.die = FakeDie(5)
+def test_a_hold_passes_the_turn_when_the_game_is_not_won(game, fake_die):
+    game.die = fake_die(5)
     game.roll()
 
     game.hold()
@@ -206,8 +196,8 @@ def test_the_turn_goes_round_to_the_first_player_again(count):
     assert game.player == players[0]
 
 
-def test_a_score_above_the_goal_wins(game):
-    game.die = FakeDie(6, 5, 6, 5)
+def test_a_score_above_the_goal_wins(game, fake_die):
+    game.die = fake_die(6, 5, 6, 5)
     for _ in range(4):
         game.roll()
 
@@ -236,8 +226,8 @@ def test_the_goal_must_be_at_least_1():
         PigGame(["Ada", "Bo"], goal=0)
 
 
-def test_no_roll_after_the_game_is_over(game):
-    game.die = FakeDie(6, 6, 6, 6, 4)
+def test_no_roll_after_the_game_is_over(game, fake_die):
+    game.die = fake_die(6, 6, 6, 6, 4)
     for _ in range(4):
         game.roll()
     game.hold()
@@ -246,8 +236,8 @@ def test_no_roll_after_the_game_is_over(game):
         game.roll()
 
 
-def test_no_hold_after_the_game_is_over(game):
-    game.die = FakeDie(6, 6, 6, 6)
+def test_no_hold_after_the_game_is_over(game, fake_die):
+    game.die = fake_die(6, 6, 6, 6)
     for _ in range(4):
         game.roll()
     game.hold()
@@ -256,8 +246,8 @@ def test_no_hold_after_the_game_is_over(game):
         game.hold()
 
 
-def test_a_score_exactly_at_the_goal_wins(game):
-    game.die = FakeDie(6, 6, 4, 4)
+def test_a_score_exactly_at_the_goal_wins(game, fake_die):
+    game.die = fake_die(6, 6, 4, 4)
     for _ in range(4):
         game.roll()
 
