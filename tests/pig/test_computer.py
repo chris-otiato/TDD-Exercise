@@ -5,7 +5,7 @@
 # HoldAt
 # [x] 1. HoldAt(20) rolls when the turn total is 0
 # [x] 2. HoldAt(20) holds when the turn total is 20
-# [ ] 3. HoldAt(20) rolls when the turn total is 19, and holds at 25
+# [x] 3. HoldAt(20) rolls when the turn total is 19, and holds at 25
 # [ ] 4. the limit is 20 by default
 # [ ] 5. the limit can be chosen: HoldAt(10) holds at 10
 # [ ] 6. holds below the limit when holding wins the game: score 95, turn total 5, goal 100
@@ -41,3 +41,17 @@ def test_hold_at_20_holds_when_the_turn_total_is_20(game):
     strategy = HoldAt(20)
 
     assert not strategy.wants_to_roll(game)
+
+
+@pytest.mark.parametrize(
+    "turn_total, rolls",
+    [
+        (19, True),
+        (25, False),
+    ],
+)
+def test_hold_at_20_rolls_at_19_and_holds_at_25(game, turn_total, rolls):
+    game.turn_total = turn_total
+    strategy = HoldAt(20)
+
+    assert strategy.wants_to_roll(game) is rolls
