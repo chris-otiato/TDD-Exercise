@@ -7,6 +7,5 @@ class HoldAt:
 
     def wants_to_roll(self, game):
         return (
-            game.turn_total < self.limit
-            and game.scores[game.player] + game.turn_total < game.goal
+            game.turn_total < self.limit and game.scores[game.player] + game.turn_total < game.goal
         )
