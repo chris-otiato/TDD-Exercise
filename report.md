@@ -138,13 +138,87 @@ software more reliable, maintainable and easier to modify.
 
 ## 4 TDD
 
-<!-- Test-driven development: red, green, refactor, and what it did to your code and the way you worked. -->
-
 ### What I did
+
+In this exercise, I implemented a computer player for the Pig game using Test-Driven Development (TDD). The implementation consisted of the `HoldAt` strategy, which determines whether the computer should continue rolling or hold, and the `play_turn()` function, which controls how the computer plays its turn.
+
+Before starting the implementation, I moved `FakeDie` to `tests/pig/conftest.py` so that it could be reused by different
+test modules without duplicating code ([1013d56](https://github.com/chris-otiato/TDD-Exercise/commit/1013d56)).
+
+I followed a checklist of 12 tests and worked through them individually using the Red-Green-Refactor cycle.
+
+- **Red:** I wrote a test before implementing the required functionality. I used `@pytest.mark.xfail(strict=True)` to
+  mark known failures.
+
+- **Green:** I implemented the minimum amount of code required to make the test pass and removed the `xfail` marker.
+
+- **Refactor:** After the tests passed, I improved the structure, readability and maintainability of the code without changing
+  its behaviour.
+
+During the exercise, I completed seven Red-Green pairs. One example was the Red commit
+[ffecbb5](https://github.com/chris-otiato/TDD-Exercise/commit/ffecbb5), followed by the Green commit
+[2d36102](https://github.com/chris-otiato/TDD-Exercise/commit/2d36102), where I initially used `return True` as the simplest implementation required to satisfy the test.
+
+Some tests, specifically items 3, 5, 7, 11 and 12, passed immediately because the required behaviour had already been implemented by previous steps. For items 3, 5, 7 and 11, I temporarily modified the relevant code to verify that these tests could detect incorrect behaviour before restoring the correct implementation.
+
+I also performed three refactoring activities:
+
+- Improving the readability of the conditions that determine when the computer player should hold ([aa832d3](https://github.com/chris-otiato/TDD-Exercise/commit/aa832d3)).
+
+- Combining related turn total tests into a parametrized test to reduce repetition ([19d92f0](https://github.com/chris-otiato/TDD-Exercise/commit/19d92f0)).
+
+- Adding type hints and docstrings to improve code readability and documentation ([708d364](https://github.com/chris-otiato/TDD-Exercise/commit/708d364)).
+
+#### Tournament experiment
+
+After completing the tests and implementing the computer player, I created a tournament
+([3d6a4ae](https://github.com/chris-otiato/TDD-Exercise/commit/3d6a4ae)) to compare different `HoldAt` strategies.
+
+The purpose of the experiment was to investigate how different holding limits influence the performance of computer players.
+I conducted five tournament runs, each consisting of 1,000 games.
+
+| Run | Strategy 1 | Wins | Strategy 2 | Wins | Winner |
+|----:|------------|-----:|------------|-----:|--------|
+| 1   | HoldAt(20) | 510  | HoldAt(25) | 490  | 20     |
+| 2   | HoldAt(10) | 334  | HoldAt(15) | 666  | 15     |
+| 3   | HoldAt(5)  | 87   | HoldAt(10) | 913  | 10     |
+| 4   | HoldAt(20) | 474  | HoldAt(25) | 526  | 25     |
+| 5   | HoldAt(25) | 558  | HoldAt(30) | 442  | 25     |
+
+A total of 5,000 games were played during the experiment.
+
+The results showed that a very low holding limit, such as 5, performed poorly against a limit of 10. However, the comparison
+between limits 20 and 25 produced relatively close results.
+
+Across the two runs comparing these strategies, `HoldAt(20)` won 984 games (49.2%), while `HoldAt(25)` won 1,016 games (50.8%).
+
+Although `HoldAt(25)` performed slightly better in this comparison, the small difference and the randomness of the dice make it
+difficult to conclude that it is always the better strategy. More experiments would be required to determine which strategy
+performs best.
 
 ### An open question
 
+During the exercise, I noticed that some tests passed immediately because their required functionality had already been implemented through earlier tests.
+
+This made me wonder whether changing the order of the test checklist would influence the design of the program. Would a
+different testing order lead to a different implementation, even if the final requirements remained the same?
+
 ### What I think now
+
+Before this exercise, I was more familiar with writing tests after implementing the code. Writing the tests first was initially
+challenging because it required me to understand the expected behaviour before developing the implementation.
+
+However, I gradually realised that TDD helped me divide a larger problem into smaller and more manageable tasks. Each test provided a clear objective and encouraged me to implement only the functionality that was required.
+
+I also learned that tests can influence software design. For example, the requirement that the computer should hold when it has enough points to win required the strategy to consider the player's score rather than only the turn total.
+
+Another important lesson was understanding the role of `xfail(strict=True)`. In item 9, the test failed with
+`XPASS(strict)` after I had written the code, because I had forgotten to remove the mark. `strict=True` made sure that no
+test stayed marked as failing once the code worked.
+
+Overall, I believe that TDD contributes to sustainable programming by reducing unnecessary code, improving testability and making
+future changes safer. Although the process may initially take more time, it can reduce the effort required for debugging and
+maintaining the software in the future.
 
 ## 5 Code that is hard to test
 
